@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Aura — Women's Fashion ✨</title>
+  <meta name="description" content="Style Aura – Kurti, Saree, Lehenga, Gown, Dress & more. Curated women's fashion for India, USA & UK." />
+  <meta name="keywords" content="kurti, saree, lehenga, dress, jeans, coord set, bag, sandal, nails, women fashion india usa uk" />
+  <meta property="og:title" content="Style Aura ✨" /><meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">Style <span>Aura</span></a>
+    <div class="nav-cats" id="navCats"><!-- JS --></div>
+    <div class="nav-right">
+      <button class="nav-search-btn" onclick="openSearch()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Search
+      </button>
+      <button class="nav-icon-btn" id="wlBtn" title="Wishlist">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wlCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav"><!-- JS --></div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay" onclick="handleSearchClick(event)">
+  <div class="search-box" onclick="event.stopPropagation()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a7a60" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-input" id="searchInput" placeholder="Search kurti, saree, lehenga..." oninput="doSearch()" />
+    <button class="search-close" onclick="closeSearch()">✕ Close</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- HERO -->
+<section id="home" style="padding-top:64px">
+  <div id="heroBanner"><!-- JS --></div>
+</section>
+
+<!-- QUICK CATEGORY STRIP -->
+<div class="quick-strip">
+  <div class="quick-strip-inner" id="quickStrip"><!-- JS --></div>
+</div>
+
+<!-- COUNTRY SELECTOR -->
+<section class="country-section">
+  <p class="label-sm">अपना Region चुनें</p>
+  <h2 class="section-title" style="margin-top:8px">Where Are You Shopping From?</h2>
+  <div class="country-grid" id="countryGrid"><!-- JS --></div>
+</section>
+
+<!-- FILTER BAR (sticky) -->
+<div class="filter-bar-wrap">
+  <div class="filter-bar" id="filterBar"><!-- JS --></div>
+</div>
+
+<!-- FEATURED STRIP -->
+<section class="feature-strip" id="featuredStrip">
+  <div class="feature-strip-inner">
+    <div>
+      <p class="label-sm">Hand-Picked For You</p>
+      <h2 style="color:#fff;font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.4rem);margin:10px 0 12px;">Featured ⭐</h2>
+      <p style="color:rgba(255,255,255,0.55);font-size:.86rem;line-height:1.7;margin-bottom:20px;">Our curated picks — the best of every category, selected just for you.</p>
+      <a href="#" onclick="filterCat('all',null);return false" class="btn btn-outline-white">View All →</a>
+    </div>
+    <div class="feature-strip-products" id="featuredProducts"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- CATEGORY SECTIONS (built by JS) -->
+<div id="categorySections"></div>
+
+<!-- SHOP ALL -->
+<section class="section-wrap" id="shopAll">
+  <div class="section-head center">
+    <p class="label-sm">Browse Everything</p>
+    <h2 class="section-title">🛍 All Products</h2>
+  </div>
+  <div id="allGrid" class="masonry-grid"><!-- JS --></div>
+  <div id="noProducts" style="display:none;text-align:center;padding:60px;color:var(--text3);font-style:italic;">No products found. Try a different filter! ✨</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <p class="label-sm">Stay in the loop</p>
+    <h2>Style Drops to Your Inbox 💌</h2>
+    <p>Curated picks every week. No spam, just style.</p>
+    <div class="nl-form">
+      <input class="nl-input" id="nlInput" type="email" placeholder="your@email.com" />
+      <button class="nl-btn" onclick="nlSubmit()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">Style <span>Aura</span></div>
+      <p class="f-tagline">Kurti से Accessories — curated fashion for India, USA & UK.</p>
+    </div>
+    <div class="f-col"><h4>Ethnic</h4><a href="#cat-kurti">👗 Kurti</a><a href="#cat-saree">🥻 Saree</a><a href="#cat-lehenga">👘 Lehenga</a><a href="#cat-gown">✨ Gown</a></div>
+    <div class="f-col"><h4>Western</h4><a href="#cat-dress">🩱 Dress</a><a href="#cat-top">👚 Top</a><a href="#cat-jeans">👖 Jeans</a><a href="#cat-coord-set">🎀 Coord Set</a><a href="#cat-nightsuit">🌙 Nightsuit</a></div>
+    <div class="f-col"><h4>Accessories</h4><a href="#cat-bag">👜 Bag</a><a href="#cat-sandal">👡 Sandal</a><a href="#cat-nails">💅 Nails</a><a href="#cat-accessories">💍 Accessories</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Style Aura. Affiliate links. We may earn a commission.<br/><small>Made with ❤️ for fashion lovers</small></p></div>
+</footer>
+
+<!-- WISHLIST -->
+<div class="wl-overlay" id="wlOverlay" onclick="toggleWl()"></div>
+<div class="wl-panel" id="wlPanel">
+  <div class="wl-head"><h3>Wishlist 💖</h3><button class="wl-close" onclick="toggleWl()">✕</button></div>
+  <div class="wl-body" id="wlBody"><p class="wl-empty">Your wishlist is empty.<br/>Click ♡ to save items!</p></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
